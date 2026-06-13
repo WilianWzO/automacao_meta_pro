@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- Define a codificação de caracteres para evitar problemas com acentos -->
+    <meta charset="UTF-8">
+    <!-- Garante que o layout seja responsivo e se ajuste bem em celulares e PCs -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece na aba do navegador -->
+    <title>Painel de Disparos - WhatsApp</title>
+    
+    <!-- Importa o Bootstrap via CDN para dar um visual moderno e limpo sem precisar criar CSS do zero -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Estilização customizada para deixar o painel com as cores do WhatsApp -->
+    <style>
+        /* Define uma cor de fundo cinza clara e suave para a página */
+        body { background-color: #f4f6f9; }
+        /* Deixa os cantos do painel arredondados e adiciona uma sombra leve */
+        .card { border-radius: 15px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        /* Cria a cor verde oficial do WhatsApp para o botão de envio */
+        .btn-whatsapp { background-color: #25D366; color: white; font-weight: bold; }
+        /* Muda o tom do verde para um pouco mais escuro quando passamos o mouse por cima do botão */
+        .btn-whatsapp:hover { background-color: #1ebd54; color: white; }
+    </style>
+</head>
+<body>
+    <!-- Container principal do Bootstrap para centralizar o conteúdo na tela -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                
+                <!-- Caixa branca (Card) que envolve o formulário -->
+                <div class="card p-4">
+                    <!-- Título principal centralizado na tela -->
+                    <h3 class="text-center mb-4 text-primary">🚀 Disparador de Mensagens</h3>
+                    
+                    <!-- Formulário de envio. O método POST envia os dados com segurança para o Django backend -->
+                    <form method="POST">
+                        
+                        <!-- Tag de segurança obrigatória do Django. Evita ataques maliciosos no formulário -->
+                        {% csrf_token %}
+                        
+                        <!-- Campo para digitar o número de telefone -->
+                        <div class="mb-3">
+                            <label for="telefone" class="form-label">Número do WhatsApp (com DDD)</label>
+                            <!-- O atributo 'name="telefone"' é o que o Django usa na View para capturar o que foi digitado -->
+                            <input type="text" class="form-control" id="telefone" name="telefone" placeholder="Ex: 5527998274805" required>
+                            <div class="form-text">Lembre-se de colocar o 55 (Brasil) e o DDD.</div>
+                        </div>
+
+                        <!-- Campo para digitar o texto da mensagem -->
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label">Mensagem</label>
+                            <!-- O atributo 'name="mensagem"' permite que a View capture o texto do disparo -->
+                            <textarea class="form-control" id="mensagem" name="mensagem" rows="4" placeholder="Digite o texto que deseja enviar..." required></textarea>
+                        </div>
+
+                        <!-- Botão verde que submete o formulário e inicia a ação de disparo -->
+                        <button type="submit" class="btn btn-whatsapp w-100 p-2.5">Enviar via WhatsApp</button>
+                    </form>
+
+                    <!-- Lógica do Django: Se a View enviar uma variável chamada 'status', este bloco aparece na tela -->
+                    {% if status %}
+                        <!-- Alerta visual azul mostrando a mensagem de sucesso ou erro que veio do Python -->
+                        <div class="alert alert-info mt-4 text-center" role="alert">
+                            {{ status }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>
